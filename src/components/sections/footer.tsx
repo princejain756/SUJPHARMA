@@ -5,7 +5,7 @@ const QuickLinks = [
   { href: "#", text: "Address" },
   { href: "#", text: "Prescriptions" },
   { href: "#", text: "Editorial Policy" },
-  { href: "#", anan: "FAQs" },
+  { href: "#", text: "FAQs" },
   { href: "#", text: "Medicine Interaction Checker" },
 ];
 
