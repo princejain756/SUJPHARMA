@@ -9,6 +9,9 @@ import {
   Mail,
   ShoppingCart,
   User,
+  Heart,
+  Shuffle,
+  Search,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -19,26 +22,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-
-const TopBar = () => (
-  <div className="bg-[#f5f6f7] py-2 text-xs text-[#333] font-body hidden lg:block">
-    <div className="container mx-auto flex justify-between items-center">
-      <p>Welcome to Apothecare Specialities Pvt Ltd Online Store!</p>
-      <ul className="flex items-center space-x-6">
-        <li>
-          <Link href="/faqs" className="hover:text-primary transition-colors">
-            FAQs
-          </Link>
-        </li>
-        <li>
-          <Link href="/contact" className="hover:text-primary transition-colors">
-            Contact Us
-          </Link>
-        </li>
-      </ul>
-    </div>
-  </div>
-);
+import {
+  InputGroup,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 
 const NavigationHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,29 +63,89 @@ const NavigationHeader = () => {
   ];
 
   return (
-    <>
-      <TopBar />
-      <header
-        className={cn(
-          "sticky top-0 z-50 w-full bg-white transition-shadow duration-300 font-body",
-          isScrolled && "shadow-[0_10px_30px_0_rgba(0,0,0,0.08)]"
-        )}
-      >
-        <div className="container mx-auto flex h-20 items-center justify-between">
-          <div className="flex items-center">
-            <Link href="/">
-              <Image
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bedfe907-b010-4226-9205-10f25724bfb9-apothecare-in/assets/images/logo-1.webp?"
-                alt="ApotheCare Logo"
-                width={140}
-                height={35}
-                priority
-              />
-            </Link>
-          </div>
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full bg-white transition-shadow duration-300 font-body",
+        isScrolled && "shadow-[0_10px_30px_0_rgba(0,0,0,0.08)]"
+      )}
+    >
+      {/* Main header row: logo, search, icons */}
+      <div className="container mx-auto flex items-center justify-between py-4">
+        {/* Logo */}
+        <div className="flex items-center">
+          <Link href="/">
+            <Image
+              src="/assets/Sujal-Pharma-logo.png"
+              alt="Sujal Pharma Logo"
+              width={150}
+              height={40}
+              priority
+            />
+          </Link>
+        </div>
 
-          <nav className="mx-auto hidden lg:block">
-            <ul className="flex items-center space-x-8">
+        {/* Search bar */}
+        <div className="hidden lg:flex flex-1 max-w-3xl mx-6">
+          <InputGroup className="h-12 w-full items-center rounded-xl bg-[#efeff1] border-0 px-2">
+            <InputGroupInput
+              placeholder="Search Your Speciality Medicines..."
+              className="h-12 rounded-xl border-0 bg-transparent px-4 text-base placeholder:text-gray-500 focus-visible:ring-0"
+            />
+            <InputGroupButton
+              size="icon-sm"
+              className="text-[#4b5563] hover:text-primary"
+              aria-label="Search"
+            >
+              <Search className="h-5 w-5" />
+            </InputGroupButton>
+          </InputGroup>
+        </div>
+
+        {/* Icon group and login */}
+        <div className="hidden md:flex items-center gap-5">
+          {/* Compare */}
+          <Link href="#" className="relative">
+            <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#6b5b95] shadow-sm">0</span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">
+              <Shuffle className="h-5 w-5" />
+            </div>
+          </Link>
+          {/* Wishlist */}
+          <Link href="#" className="relative">
+            <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#6b5b95] shadow-sm">0</span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">
+              <Heart className="h-5 w-5" />
+            </div>
+          </Link>
+          {/* Cart */}
+          <Link href="/cart" className="relative">
+            <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#6b5b95] shadow-sm">0</span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white">
+              <ShoppingCart className="h-5 w-5" />
+            </div>
+          </Link>
+          {/* Total price */}
+          <div className="hidden xl:block leading-tight text-[#333]">
+            <div className="text-[12px] tracking-wide">TOTAL PRICE</div>
+            <div className="text-base font-semibold">₹0</div>
+          </div>
+          {/* Login */}
+          <Button asChild variant="ghost" className="p-0 hover:bg-transparent">
+            <Link href="/login" className="flex items-center gap-3 text-[#333] hover:text-primary">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ececf2]">
+                <User className="h-6 w-6 text-[#9aa0a6]" />
+              </span>
+              <span className="hidden md:inline text-base">Login</span>
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      {/* Navigation row: links + contact */}
+      <div className="w-full border-t border-b border-gray-100">
+        <div className="container mx-auto flex h-16 items-center justify-between">
+          <nav className="hidden lg:block">
+            <ul className="flex items-center space-x-14">
               {navItems.map((item) =>
                 item.dropdown ? (
                   <li key={item.name} className="group">
@@ -105,7 +153,7 @@ const NavigationHeader = () => {
                       <DropdownMenuTrigger asChild>
                         <Button
                           variant="ghost"
-                          className="p-0 text-base font-normal text-[#333333] hover:bg-transparent hover:text-primary focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:text-primary"
+                          className="p-0 text-[20px] tracking-[0.1px] font-semibold text-[#555555] hover:bg-transparent hover:text-primary focus-visible:ring-0 focus-visible:ring-offset-0 data-[state=open]:text-primary"
                         >
                           {item.name}
                           <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
@@ -124,7 +172,7 @@ const NavigationHeader = () => {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="text-base text-[#333333] hover:text-primary transition-colors"
+                      className="text-[20px] tracking-[0.1px] font-semibold text-[#555555] hover:text-primary transition-colors"
                     >
                       {item.name}
                     </Link>
@@ -134,46 +182,35 @@ const NavigationHeader = () => {
             </ul>
           </nav>
 
-          <div className="flex items-center space-x-4 xl:space-x-6">
-            <div className="hidden xl:flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <Phone className="h-6 w-6 text-primary" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Call Us</p>
-                  <a href="tel:+916363826363" className="text-sm font-semibold text-[#333333] hover:text-primary transition-colors">
-                    +91 63638 26363
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="h-6 w-6 text-primary" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Email Us</p>
-                  <a href="mailto:customersupport@apothecare.in" className="text-sm font-semibold text-[#333333] hover:text-primary transition-colors">
-                    customersupport@apothecare.in
-                  </a>
-                </div>
+          <div className="hidden xl:flex items-center gap-8">
+            <div className="flex items-center gap-3">
+              <Phone className="h-6 w-6 text-primary" />
+              <div>
+                <p className="text-[12px] text-muted-foreground leading-tight">Call Us</p>
+                <a
+                  href="tel:+916363826363"
+                  className="text-base font-semibold text-[#333333] hover:text-primary transition-colors"
+                >
+                  +91 63638 26363
+                </a>
               </div>
             </div>
-
-            <div className="flex items-center space-x-2">
-               <Link href="/cart" className="relative p-2">
-                <ShoppingCart className="h-6 w-6 text-[#333333]" />
-                <span className="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-                  0
-                </span>
-              </Link>
-               <Button asChild variant="ghost" className="p-0 hover:bg-transparent">
-                  <Link href="/login" className="flex items-center space-x-2 p-2 text-[#333333] hover:text-primary transition-colors">
-                    <User className="h-6 w-6" />
-                    <span className="hidden md:inline text-base">Login</span>
-                  </Link>
-              </Button>
+            <div className="flex items-center gap-3">
+              <Mail className="h-6 w-6 text-primary" />
+              <div>
+                <p className="text-[12px] text-muted-foreground leading-tight">Email Us</p>
+                <a
+                  href="mailto:customersupport@sujal-pharma.in"
+                  className="text-base font-semibold text-[#333333] hover:text-primary transition-colors"
+                >
+                  customersupport@sujal-pharma.in
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 };
 

@@ -35,15 +35,15 @@ export default function Footer() {
             <div className="space-y-4">
               <a href="#">
                 <Image
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bedfe907-b010-4226-9205-10f25724bfb9-apothecare-in/assets/images/logo-1.webp?"
-                  alt="ApotheCare Logo"
+                  src="/assets/Sujal-Pharma-logo.png"
+                  alt="Sujal Pharma Logo"
                   width={170}
                   height={45}
                   className="h-auto"
                 />
               </a>
               <p className="text-sm text-[#555] leading-6">
-                Apothecare Specialities Pvt Ltd was founded with a clear mission: to make super-specialty medicines easily accessible to every patient, ensuring quality healthcare for all.
+                Sujal Pharma was founded with a clear mission: to make super-specialty medicines easily accessible to every patient, ensuring quality healthcare for all.
               </p>
               <ul className="flex items-center space-x-3 pt-2">
                 {SocialLinks.map((social, index) => (

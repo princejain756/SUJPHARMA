@@ -1,5 +1,3 @@
-import TopBanner from '@/components/sections/top-banner';
-import NavigationHeader from '@/components/sections/navigation-header';
 import HeroCarousel from '@/components/sections/hero-carousel';
 import FreeDeliveryBanner from '@/components/sections/free-delivery-banner';
 import CategoryGrid from '@/components/sections/category-grid';
@@ -19,8 +17,6 @@ import WhatsAppChatButton from '@/components/sections/whatsapp-chat-button';
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white">
-      <TopBanner />
-      <NavigationHeader />
       <HeroCarousel />
       <FreeDeliveryBanner />
       <CategoryGrid />
