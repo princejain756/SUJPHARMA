@@ -106,29 +106,29 @@ export default function CustomerTestimonials() {
 
   return (
     <section className="bg-[#FAFAFA] py-[60px]">
-      <style jsx global>{`
-        @keyframes scroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-scroll {
-          animation: scroll 80s linear infinite;
-        }
-        .scroller-container:hover .animate-scroll {
-          animation-play-state: paused;
-        }
-      `}</style>
       <div className="container mx-auto">
         <h2 className="text-[40px] font-bold text-center text-brand-deep-purple font-display mb-12">
           Trusted by Thousands: Customer Insights
         </h2>
       </div>
-      <div className="scroller-container w-full overflow-hidden relative">
+      <div className="scroller-container w-full overflow-hidden relative group">
          <div 
           className="absolute left-0 top-0 bottom-0 w-24 z-10"
           style={{background: 'linear-gradient(to right, #FAFAFA, transparent)'}}
         />
-        <div className="flex gap-6 animate-scroll">
+        <div 
+          className="flex gap-6"
+          style={{
+            animation: 'testimonial-scroll 80s linear infinite',
+            animationPlayState: 'running'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.animationPlayState = 'paused';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.animationPlayState = 'running';
+          }}
+        >
           {duplicatedTestimonials.map((item, index) => (
             <TestimonialCard key={index} testimonial={item} />
           ))}
